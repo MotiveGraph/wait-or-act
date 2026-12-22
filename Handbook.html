@@ -33,74 +33,144 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 [hidden],.mobile{display:none!important}
 @media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
 @media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
-</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
-<body class="manual"><header><div class="head"><a href="#doc-readme">Wait or Act</a><a href="Review.html">Explore the case</a></div></header>
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"><style>
+.manual .head,.manual .layout{max-width:1320px}
+.manual header{background:var(--paper)}
+.manual .head{min-height:74px}
+.manual .head a:first-child{letter-spacing:-.035em;font-weight:610}
+.manual .head a:last-child{font-size:15px;font-weight:540;text-decoration:underline;text-underline-offset:4px}
+.manual aside nav{border-top:1px solid var(--rule);padding-top:10px}
+.manual aside a,.manual input,.manual button,.manual select{border-radius:2px}
+.manual aside a[aria-current=page]{color:var(--link);background:#edf1ff;box-shadow:inset 2px 0 var(--link)}
+.manual aside a:hover{color:var(--link)}
+.manual aside input{padding-inline:12px}
+.manual aside label{font-size:14px;font-weight:580}
+.manual .head .identity{display:flex;gap:14px;align-items:baseline}
+.manual .kind{font:490 12px/1.4 Consolas,monospace;letter-spacing:.05em;color:var(--link)}
+.manual article .raw{padding-top:22px;margin-top:44px}
+.manual main{max-width:930px}
+.manual article h2{margin-top:1.55em;line-height:1.2;font-weight:540}
+.manual article h1:has(picture){border-bottom:1px solid var(--rule);margin-bottom:24px}
+.manual article h1:has(picture)+p{font-size:clamp(17px,1.4vw,20px);line-height:1.48;letter-spacing:-.015em}
+.manual article p{max-width:80ch}
+.manual article h1:has(picture)+p+p{font-size:.95em}
+.manual a{text-decoration-color:#8299ff;overflow-wrap:anywhere}
+.manual a:hover{text-decoration-color:currentColor}
+.manual .jump{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:15px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.manual .jump span{font:500 13px/1.25 Consolas,monospace;letter-spacing:.03em;color:var(--sub)}
+.manual select{font:480 15px/1.35 Geist,Arial,sans-serif;background:var(--paper);color:var(--link);width:100%;max-width:100%;min-width:0;min-height:39px;padding:5px 10px;border:1px solid var(--rule);cursor:pointer}
+.manual table{border:0;font-size:clamp(15px,1.2vw,16px);line-height:1.47}
+.manual td,.manual th{border:0;border-bottom:1px solid var(--rule);padding:13px 15px 13px 9px}
+.manual th{font-weight:580;background:var(--soft);border-top:1px solid var(--rule)}
+.manual td:first-child{font-weight:550}
+.manual th:first-child,.manual td:first-child{padding-left:12px}
+.manual td a{font-weight:500}
+.manual tbody tr:hover{background:#f6f8ff}
+.manual .table{margin:22px 0}
+.manual article pre{background:#0e142a;color:#f1f4ff;border-radius:2px;font-size:14px;padding:18px 22px;line-height:1.65}
+.manual article picture{margin-block:24px}
+.manual article figure{margin:1.45em 0 1.8em}
+.manual article figure picture{margin:0}
+.manual figcaption{color:var(--sub);font:440 15px/1.45 Geist,Arial,sans-serif;border-left:2px solid var(--link);margin:13px 1px 0;padding-left:12px}
+.manual article h1 picture{margin:0}
+.manual article picture img{border-radius:0}
+.manual article p code{font-size:.85em}
+.manual a[target=_blank]:after{content:" ↗";font-size:.85em}
+@media (max-width:920px){
+.manual .head{min-height:60px}
+.manual .layout{gap:12px}
+.manual .head .identity{gap:10px}
+.manual .head a:last-child{font-size:14px}
+.manual aside button{width:100%;text-align:left;font-weight:530}
+.manual aside button:after{content:" +";float:right}
+.manual aside button[aria-expanded=true]:after{content:" −"}
+.manual nav{max-height:54dvh;overflow:auto}
+.manual .jump{border:0;padding:0;margin-bottom:14px}
+.manual .jump select{font-size:16px;min-height:44px}
+.manual .jump span{font-size:12px}
+.manual table{font-size:15px}
+.manual aside .contents{margin-top:14px}
+}
+@media(max-width:660px){
+.manual .head .kind{display:none}
+.manual .head a:first-child{font-size:18px}
+.manual .head a:last-child{font-size:13px}
+.manual article h2{font-size:23px}
+.manual h1{hyphens:auto}
+.manual .intro-table table,.manual .intro-table tbody,.manual .intro-table tr{display:block;width:100%}
+.manual .intro-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.manual .intro-table td,.manual .intro-table td:first-child{display:block;min-width:0;border:0;padding:3px 0}
+.manual .intro-table tr{border-bottom:1px solid var(--rule);padding:11px 0}
+.manual .intro-table tr:first-child{border-top:1px solid var(--rule)}
+.manual .intro-table td:first-child{font-size:17px;font-weight:600}
+.manual .intro-table td:last-child{padding-bottom:7px}
+.manual article pre{font-size:13px;padding:14px}
+.manual .intro-table{margin-top:20px}
+}
+@media print{.manual .jump{display:none}.manual article pre{background:transparent;color:#000}}
+</style></head>
+<body class="manual"><header><div class="head"><div class="identity"><a href="#doc-readme">Wait or Act</a><span class="kind">FIELD GUIDE</span></div><a href="Review.html">Explore the case</a></div></header>
 <div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
 <label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
 <nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--bring-your-data">Use your data</a>
 <a href="#doc-docs--operator-guide">Operator guide</a>
-<a href="#doc-docs--bring-your-data">Bring your own data</a>
 <a href="#doc-docs--decision-note">How long can the seller afford to wait for an answer?</a>
-<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--design--readme">Wait or Act illustrations</a>
 <a href="#doc-docs--replay">Replay the decision</a>
 <a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a>
 <a href="#doc-contributing">Report a discrepancy</a>
 <a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
-<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Wait or Act · Waiting two minutes risks $50. Waiting six risks $1,150 against the same immediate option. Fictional example."></picture></h1>
-<p><a href="#doc-readme___run-the-example"><strong>Run the example</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="examples/early.json">Input</a>   ·   <a href="docs/results.json">Saved results</a>   ·   <a href="src/wait-review.mjs">Source</a></p>
-<p><strong>Waiting two minutes risks $50. Waiting six risks $1,150 against the same immediate option.</strong></p>
-<p>The desk can take $1,100 now. A favorable answer would unlock $1,600 for a $50 question fee. The immediate offer expires at minute 12. At minute 6, the length of the wait changes what happens if no one replies.</p>
-<h2 id="doc-readme___run-the-example">Run the example</h2>
-<p>Open a terminal at the root of the extracted folder. Use Node.js 22.18 or later. The fictional example runs locally without installing packages or connecting an account.</p>
-<pre><code>node try-case.mjs
-node try-case.mjs --json</code></pre>
-<p>The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open <a href="Review.html">Review.html</a> locally to make your own call and compare the outcomes.</p>
+<main><label id="section-nav" class="jump" hidden><span>ON THIS PAGE</span><select aria-label="Jump to section"></select></label><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Wait or Act · Find the last safe moment to ask a buyer for clarification."></picture></h1>
+<p><strong>Put a limit on how long a deal can wait for an answer.</strong> Compare a decision available now with a question that could unlock better terms. Include the cost of asking, the possibility of silence and the expiry of the fallback.</p>
+<p><a href="#doc-readme___use-your-own-data"><strong>Use your data</strong></a>   ·   <a href="docs/example-decision.json">Output JSON</a>   ·   <a href="examples/early.json">Policy format</a>   ·   <a href="src/timing.mjs">Timing rules</a></p>
+<div class="table intro-table" tabindex="0"><table><thead><tr><th>The fallback deadline</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>An immediate option, possible answers, response delays, expiry rules and a minimum acceptable outcome.</td></tr><tr><td><strong>Read</strong></td><td>A worst-case loss, the time left to ask and a weighted comparison when response probabilities are available.</td></tr><tr><td><strong>Deal owner</strong></td><td>Review the downside with the deal owner. Recheck availability and permission when the buyer actually replies.</td></tr></tbody></table></div>
 <h2 id="doc-readme___is-a-clarification-still-worth-the-wait">Is a clarification still worth the wait?</h2>
-<picture>  <source media="(max-width: 600px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="1080" alt="Waiting two minutes risks $50. Waiting six risks $1,150 against the same immediate option. Fictional case."></picture>
+<p>In the fictional offer, a two-minute wait risks $50. A six-minute wait reaches the expiry boundary and risks $1,150. The seller can accept $1,100 now. Asking costs $50 and could unlock $1,600. The current option expires at minute 12.</p>
+<figure data-picture aria-labelledby="fig-1"><picture>  <source media="(max-width: 600px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="1080" alt="Waiting two minutes risks $50. Waiting six risks $1,150 against the same immediate option. Fictional case."></picture><figcaption id="fig-1">At 6 minutes, the fallback is unavailable if the buyer stays silent.</figcaption></figure>
 <div class="table" tabindex="0"><table><thead><tr><th>Scenario</th><th>Result</th><th>Interpretation</th></tr></thead><tbody><tr><td>Wait 2 min</td><td><strong>$50</strong></td><td>At minute 8 the fallback remains available. The guaranteed net is $1,050 and the weighted mean is $1,300.</td></tr><tr><td>Wait 6 min</td><td><strong>$1,150</strong></td><td>Minute 12 closes the fallback. Silence leaves a negative $50 after fees, below the required floor.</td></tr><tr><td>Wait 8 min</td><td><strong>$1,150</strong></td><td>At minute 14 both options have expired. Every answer produces the same negative $50 after fees.</td></tr></tbody></table></div>
 <p>Compare the <a href="examples/early.json">two-minute policy</a> with the <a href="examples/late.json">six-minute policy</a>. Only the delay changes. Both options use exclusive deadlines and integer USD cents.</p>
+<p><a href="docs/results.json">Saved outcomes</a>   ·   <a href="src/wait-review.mjs">Command code</a></p>
+<h2 id="doc-readme___use-your-own-data">Use your own data</h2>
+<p>Use Node.js 22.18 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.</p>
+<pre><code>node handoff.mjs --init ../wait-or-act-input
+node handoff.mjs --folder ../wait-or-act-input</code></pre>
+<p>Keep the original export read-only. Follow the <a href="#doc-docs--bring-your-data___input-map">input map</a> to replace the sample files together for one authorized review. Run only the <code>--folder</code> command again. Keep the inputs and results outside Git.</p>
+<p><strong>Read the result.</strong> Read <code>worst_loss</code> with <code>floor_ok</code> before considering a weighted answer. <code>last_wait_minutes</code> sets the boundary for this policy. Recalculate if an option expires or its terms change.</p>
+<p><a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/decision.schema.json">Decision schema</a> · <a href="#doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</a></p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>The folder command uses fictional inputs for this run. At two minutes, the worst loss is $50. Five minutes is the last acceptable wait.</p>
+<pre><code>node handoff.mjs --example</code></pre>
+<p>Expect <code>REVIEW</code> and exit 0. Review the question internally. Recheck permission and the deadline at reply.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___run-the-example">Run the example</h2>
+<p>From the project root, use Node.js 22.18 or later to run the fictional case locally.</p>
+<pre><code>node try-case.mjs
+node try-case.mjs --json</code></pre>
+<p>Use <code>--json</code> to inspect the evidence. A successful replay can include a held decision. Open <a href="Review.html">Review.html</a> locally to compare the outcomes.</p>
 <h2 id="doc-readme___how-the-decision-works">How the decision works</h2>
 <p>Evaluate yes, no and silence separately. Deduct the question fee in every branch. Require a strict expected improvement and at least $1,050 in each branch. Before the fallback closes, the break-even yes rate is 10%. The desk keeps the immediate option on a tie.</p>
 <h2 id="doc-readme___change-the-inputs">Change the inputs</h2>
-<p>Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.</p>
+<p>Try one change in a separate practice copy. Keep the original as a baseline.</p>
 <pre><code>node wait.mjs examples/early.json --json</code></pre>
 <p>In a private copy set the delay to five, then six. At five the fallback still exists. At six it has expired. At a safe delay try weights of 1, 4 and 5 for yes, no and silence. Exactly 10% yes cannot justify asking.</p>
 <p><a href="#doc-docs--operator-guide">Follow the input rules</a> · <a href="#doc-docs--replay">See the exact commands and exit codes</a></p>
 <h2 id="doc-readme___who-decides-next">Who decides next</h2>
 <p>Ask the deal owner to document the fee, deadline and worst acceptable result. Use observed response weights only if defensible. Recheck the permission and available options when the answer actually arrives.</p>
 <p>The sample weights are fictional. Arithmetic on declared contributions does not estimate actual reply probabilities. The tool drafts a choice and never contacts a buyer or reserves capacity.</p>
-<h2 id="doc-readme___review-a-folder">Review a folder</h2>
-<p>At two minutes, the worst loss is $50. Five minutes is the last acceptable wait. This is the fictional input for the folder command.</p>
-<pre><code>node handoff.mjs --example</code></pre>
-<p>Expect <code>REVIEW</code> and exit 0. Review the question internally. Recheck permission and the deadline at reply.</p>
-<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
 <h2 id="doc-readme___in-the-next-review">In the next review</h2>
 <p>Track how often replies arrive before the last safe minute. Compare realized waiting cost with the prior forecast and retain unanswered requests in the denominator.</p>
 <p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<p>When the answer changes which jobs compete for capacity, rebuild the resource options in <a href="https://github.com/MotiveGraph/deal-desk">Deal Desk</a>.</p>
 <h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
 <p>Version 0.3.0. See the <a href="LICENSE">rights notice</a>. This edition adds no project-wide open-source license. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
 <p><a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___put-a-deadline-on-a-clarification">Put a deadline on a clarification</h1>
-<p>The desk can accept $1,100 now. A favorable answer unlocks $1,600. Asking costs $50 regardless of the answer. Silence counts as a separate outcome. Start with <code>node wait.mjs --demo</code>.</p>
-<p>While both choices remain valid, the expected improvement is <code>$500 × P(yes) − $50</code>. A yes rate of exactly 10% breaks even. The desk keeps the immediate choice on a tie. Weights 2, 1 and 1 imply 50% yes for this illustration. Substitute defensible weights or leave them unknown.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Delay from minute 6</th><th>Fallback</th><th>Best available on yes</th><th>Worst net result</th><th>Loss vs now</th></tr></thead><tbody><tr><td>1–5 minutes</td><td>$1,100</td><td>$1,600</td><td>$1,050</td><td>$50</td></tr><tr><td>6–7 minutes</td><td>expired</td><td>$1,600</td><td>−$50</td><td>$1,150</td></tr><tr><td>8 minutes or more</td><td>expired</td><td>expired</td><td>−$50</td><td>$1,150</td></tr></tbody></table></div>
-<p>The desk requires at least $1,050 in every branch. A favorable average cannot repair a failed floor. A response at minute 12 is too late for the standard option.</p>
-<h2 id="doc-docs--operator-guide___use-another-approval">Use another approval</h2>
-<ol><li>Copy <a href="examples/with-approval.json">the policy and permissions</a> outside the repository. Set the minute, delay, fixed fee, guaranteed minimum, exclusive deadlines and option contributions. Use integer USD cents. Record the basis for the weights separately. Use <code>mass: null</code> when the mix is unknown.</li><li>Check source rights, freshness and permission to review with their owners. The two permission checks represent use and reply. The local booleans rehearse those decisions. A host must actually enforce them.</li><li>Run <code>node wait.mjs PRIVATE/policy.json</code>. Compare the selected delay with the intervals on either side of the next expiry. Escalate if there is no safe immediate choice.</li><li>For a linked calculation, save the UTF-8 JSON from Offer Design&#x27;s <code>node approval.mjs --quotes examples/approvals.csv --now 7 --json</code> as a private file. Run the command below from Exchange.</li></ol>
-<pre><code>node wait.mjs examples/with-approval.json --approval PRIVATE/desk.json</code></pre>
-<p>The attached desk keeps $2,235 or recovers $3,025. A $50 question now needs a yes rate strictly above <strong>5/79</strong>. At minute 7 either offer expires in three minutes, so the longest useful whole-minute delay is two. The floor is $2,185. A different clock, inconsistent contribution, expired result or an option extending beyond the desk&#x27;s review window invalidates the handoff. Regenerate both inputs from the same reviewed edition.</p>
-<p><code>fromApproval</code> and <code>waitReview</code> are available from the package entry point. <code>ASK_FOR_REVIEW</code> is an internal recommendation. On reply, recheck the remaining time, actual evidence, terms and permission before taking any action. No contact, acceptance or reservation occurs here.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Use your data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
 <p><strong>Deal owner</strong> · Decide whether to ask for a clarification while a fallback remains valuable.</p>
-<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
-<p>Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
-<pre><code>node handoff.mjs --describe
-node handoff.mjs --example</code></pre>
-<p><strong>REVIEW</strong> · At two minutes, the worst loss is $50. Five minutes is the last acceptable wait.</p>
-<p>The immediate option, the floor and the response weights all matter. The yes share must strictly exceed the stated fraction. The example uses a standalone policy. A linked offer can have a different threshold.</p>
-<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Review the question internally. Recheck permission and the deadline at reply.</p>
+<p><a href="#doc-docs--bring-your-data___input-map">Map the files</a> · <a href="#doc-docs--bring-your-data___what-to-take-to-the-meeting">Read the decision</a> · <a href="#doc-docs--bring-your-data___reproduce-the-supplied-decision">Run the supplied case</a></p>
 <h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
 <p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
 <pre><code>node handoff.mjs --init ../wait-or-act-input
 node handoff.mjs --folder ../wait-or-act-input</code></pre>
@@ -111,6 +181,7 @@ node handoff.mjs --folder ../wait-or-act-input</code></pre>
 <p><strong>Change one thing in a practice copy.</strong> Use examples/late.json as policy.json. At six minutes the fallback expires. The worst loss increases to $1,150.</p>
 <p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>HOLD</code>.</p>
 <h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p><strong>Deal owner</strong> — Read <code>worst_loss</code> with <code>floor_ok</code> before considering a weighted answer. <code>last_wait_minutes</code> sets the boundary for this policy. Recalculate if an option expires or its terms change.</p>
 <p>Confirm the fallback deadline and the cost of silence before choosing whether to wait.</p>
 <div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Yes, no and silence outcomes</td><td>Accuracy of response weights</td></tr><tr><td>Strict expected gain and floor</td><td>Real permissions at a future reply</td></tr><tr><td>Deadline and remaining delay budget</td><td>Contact or acceptance</td></tr></tbody></table></div>
 <p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
@@ -121,9 +192,25 @@ node handoff.mjs --folder ../wait-or-act-input</code></pre>
 <div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
 <p>Recheck the option cut, remaining time, minimum result and weights. Keep missing response evidence explicit.</p>
 <p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<pre><code>node handoff.mjs --describe
+node handoff.mjs --example</code></pre>
+<p><strong>REVIEW</strong> · At two minutes, the worst loss is $50. Five minutes is the last acceptable wait.</p>
+<p>The immediate option, the floor and the response weights all matter. The yes share must strictly exceed the stated fraction. The example uses a standalone policy. A linked offer can have a different threshold.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Review the question internally. Recheck permission and the deadline at reply.</p>
 <h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
 <ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
 <p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___put-a-deadline-on-a-clarification">Put a deadline on a clarification</h1>
+<p>The desk can accept $1,100 now. A favorable answer unlocks $1,600. Asking costs $50 regardless of the answer. Silence counts as a separate outcome. Start with <code>node wait.mjs --demo</code>.</p>
+<p>While both choices remain valid, the expected improvement is <code>$500 × P(yes) − $50</code>. A yes rate of exactly 10% breaks even. The desk keeps the immediate choice on a tie. Weights 2, 1 and 1 imply 50% yes for this illustration. Substitute defensible weights or leave them unknown.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Delay from minute 6</th><th>Fallback</th><th>Best available on yes</th><th>Worst net result</th><th>Loss vs now</th></tr></thead><tbody><tr><td>1–5 minutes</td><td>$1,100</td><td>$1,600</td><td>$1,050</td><td>$50</td></tr><tr><td>6–7 minutes</td><td>expired</td><td>$1,600</td><td>−$50</td><td>$1,150</td></tr><tr><td>8 minutes or more</td><td>expired</td><td>expired</td><td>−$50</td><td>$1,150</td></tr></tbody></table></div>
+<p>The desk requires at least $1,050 in every branch. A favorable average cannot repair a failed floor. A response at minute 12 is too late for the standard option.</p>
+<h2 id="doc-docs--operator-guide___use-another-approval">Use another approval</h2>
+<ol><li>Copy <a href="examples/with-approval.json">the policy and permissions</a> outside the repository. Set the minute, delay, fixed fee, guaranteed minimum, exclusive deadlines and option contributions. Use integer USD cents. Record the basis for the weights separately. Use <code>mass: null</code> when the mix is unknown.</li><li>Check source rights, freshness and permission to review with their owners. The two permission checks represent use and reply. The local booleans rehearse those decisions. A host must actually enforce them.</li><li>Run <code>node wait.mjs PRIVATE/policy.json</code>. Compare the selected delay with the intervals on either side of the next expiry. Escalate if there is no safe immediate choice.</li><li>For a linked calculation, save the UTF-8 JSON from Offer Design&#x27;s <code>node approval.mjs --quotes examples/approvals.csv --now 7 --json</code> as a private file. Run the command below from Exchange.</li></ol>
+<pre><code>node wait.mjs examples/with-approval.json --approval PRIVATE/desk.json</code></pre>
+<p>The attached desk keeps $2,235 or recovers $3,025. A $50 question now needs a yes rate strictly above <strong>5/79</strong>. At minute 7 either offer expires in three minutes, so the longest useful whole-minute delay is two. The floor is $2,185. A different clock, inconsistent contribution, expired result or an option extending beyond the desk&#x27;s review window invalidates the handoff. Regenerate both inputs from the same reviewed edition.</p>
+<p><code>fromApproval</code> and <code>waitReview</code> are available from the package entry point. <code>ASK_FOR_REVIEW</code> is an internal recommendation. On reply, recheck the remaining time, actual evidence, terms and permission before taking any action. No contact, acceptance or reservation occurs here.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--decision-note" tabindex="-1" aria-label="How long can the seller afford to wait for an answer?"><h1 id="doc-docs--decision-note___how-long-can-the-seller-afford-to-wait-for-an-answer">How long can the seller afford to wait for an answer?</h1>
 <p><strong>Take the two-minute question to the deal owner.</strong> The protected outcome is $1,050. The worst loss relative to acting immediately is $50. The last possible wait in this example is five minutes.</p>
 <h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
@@ -144,9 +231,14 @@ node handoff.mjs --folder ../wait-or-act-input</code></pre>
 <h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
 <p>Track how often replies arrive before the last safe minute. Compare realized waiting cost with the prior forecast and retain unanswered requests in the denominator.</p>
 <p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Wait or Act</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Wait or Act illustrations"><h1 id="doc-docs--design--readme___wait-or-act-illustrations">Wait or Act illustrations</h1>
+<p><a href="#doc-readme">Back to Wait or Act</a> · <a href="docs/design/fonts.css">Typography</a> · <a href="docs/design/theme.css">Page styles</a></p>
+<p>Read the chart beside the <a href="#doc-readme">worked decision</a> and the <a href="#doc-docs--operator-guide">operator guide</a>. The figures come from fictional cases. Check the population and units before comparing them to a separate export.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Illustration</th><th>Wide layout</th><th>Phone layout</th></tr></thead><tbody><tr><td>Cover</td><td><a href="docs/cover.svg">View wide</a></td><td><a href="docs/cover-small.svg">View narrow</a></td></tr><tr><td>Decision</td><td><a href="docs/decision.svg">View wide</a></td><td><a href="docs/decision-small.svg">View narrow</a></td></tr></tbody></table></div>
+<p>The narrow drawings have their own typesetting. When reviewing changes, check both widths, the text alternative and the numerical labels against the underlying decision.</p>
+<h2 id="doc-docs--design--readme___type-and-artwork-notices">Type and artwork notices</h2>
 <p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
-<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">the monospace face</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--replay" tabindex="-1" aria-label="Replay the decision"><h1 id="doc-docs--replay___replay-the-decision">Replay the decision</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/results.json">Original outputs</a></p>
 <p>Run each command from the root. Exit codes belong to the underlying program. The separate rehearsal command compares each output with the original example.</p>
@@ -203,10 +295,26 @@ function setMenu(open){
   menu.setAttribute('aria-expanded',String(open))
   if(open) search.focus()
 }
+const jump=document.querySelector('#section-nav')
+const choose=jump.querySelector('select')
+function updateSections(article,el){
+  const heads=[...article.querySelectorAll('h2[id]')]
+  jump.hidden=heads.length<2
+  choose.replaceChildren(new Option('Top of this guide',article.id))
+  for(const h of heads)choose.add(new Option(h.textContent,h.id))
+  choose.value=heads.includes(el)?el.id:article.id
+}
+choose.addEventListener('change',()=>{
+  const target=document.getElementById(choose.value)
+  if(!target)return
+  if(location.hash==='#'+target.id)display(true)
+  else location.hash=target.id
+})
 function display(focus){
   const target=document.getElementById(location.hash.slice(1))||pages[0]
   const here=target.closest('article')||pages[0]
   setMenu(false)
+  updateSections(here,target)
   if(search.value){search.value="";filter()}
   items.forEach((a,i)=>{
     pages[i].hidden=pages[i]!==here

@@ -1,26 +1,21 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Wait or Act · Waiting two minutes risks $50. Waiting six risks $1,150 against the same immediate option. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Wait or Act · Find the last safe moment to ask a buyer for clarification.">
 </picture></h1>
 
-[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/early.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](src/wait-review.mjs)
+**Put a limit on how long a deal can wait for an answer.** Compare a decision available now with a question that could unlock better terms. Include the cost of asking, the possibility of silence and the expiry of the fallback.
 
-**Waiting two minutes risks $50. Waiting six risks $1,150 against the same immediate option.**
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Policy format](examples/early.json) &nbsp; · &nbsp; [Timing rules](src/timing.mjs)
 
-The desk can take $1,100 now. A favorable answer would unlock $1,600 for a $50 question fee. The immediate offer expires at minute 12. At minute 6, the length of the wait changes what happens if no one replies.
-
-## Run the example
-
-Open a terminal at the root of the extracted folder. Use Node.js 22.18 or later. The fictional example runs locally without installing packages or connecting an account.
-
-~~~sh
-node try-case.mjs
-node try-case.mjs --json
-~~~
-
-The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open [Review.html](Review.html) locally to make your own call and compare the outcomes.
+| The fallback deadline | What to expect |
+| --- | --- |
+| **Bring** | An immediate option, possible answers, response delays, expiry rules and a minimum acceptable outcome. |
+| **Read** | A worst-case loss, the time left to ask and a weighted comparison when response probabilities are available. |
+| **Deal owner** | Review the downside with the deal owner. Recheck availability and permission when the buyer actually replies. |
 
 ## Is a clarification still worth the wait?
+
+In the fictional offer, a two-minute wait risks $50. A six-minute wait reaches the expiry boundary and risks $1,150. The seller can accept $1,100 now. Asking costs $50 and could unlock $1,600. The current option expires at minute 12.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/decision-small.svg">
@@ -35,13 +30,53 @@ The first command checks each saved outcome. The second prints the evidence behi
 
 Compare the [two-minute policy](examples/early.json) with the [six-minute policy](examples/late.json). Only the delay changes. Both options use exclusive deadlines and integer USD cents.
 
+[Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Command code](src/wait-review.mjs)
+
+## Use your own data
+
+Use Node.js 22.18 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+node handoff.mjs --init ../wait-or-act-input
+node handoff.mjs --folder ../wait-or-act-input
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+
+**Read the result.** Read `worst_loss` with `floor_ok` before considering a weighted answer. `last_wait_minutes` sets the boundary for this policy. Recalculate if an option expires or its terms change.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. At two minutes, the worst loss is $50. Five minutes is the last acceptable wait.
+
+~~~sh
+node handoff.mjs --example
+~~~
+
+Expect `REVIEW` and exit 0. Review the question internally. Recheck permission and the deadline at reply.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run the example
+
+From the project root, use Node.js 22.18 or later to run the fictional case locally.
+
+~~~sh
+node try-case.mjs
+node try-case.mjs --json
+~~~
+
+Use `--json` to inspect the evidence. A successful replay can include a held decision. Open [Review.html](Review.html) locally to compare the outcomes.
+
 ## How the decision works
 
 Evaluate yes, no and silence separately. Deduct the question fee in every branch. Require a strict expected improvement and at least $1,050 in each branch. Before the fallback closes, the break-even yes rate is 10%. The desk keeps the immediate option on a tie.
 
 ## Change the inputs
 
-Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.
+Try one change in a separate practice copy. Keep the original as a baseline.
 
 ~~~sh
 node wait.mjs examples/early.json --json
@@ -57,23 +92,13 @@ Ask the deal owner to document the fee, deadline and worst acceptable result. Us
 
 The sample weights are fictional. Arithmetic on declared contributions does not estimate actual reply probabilities. The tool drafts a choice and never contacts a buyer or reserves capacity.
 
-## Review a folder
-
-At two minutes, the worst loss is $50. Five minutes is the last acceptable wait. This is the fictional input for the folder command.
-
-~~~sh
-node handoff.mjs --example
-~~~
-
-Expect `REVIEW` and exit 0. Review the question internally. Recheck permission and the deadline at reply.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Track how often replies arrive before the last safe minute. Compare realized waiting cost with the prior forecast and retain unanswered requests in the denominator.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+When the answer changes which jobs compete for capacity, rebuild the resource options in [Deal Desk](https://github.com/MotiveGraph/deal-desk).
 
 ## Scope and feedback
 

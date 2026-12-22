@@ -4,22 +4,11 @@
 
 **Deal owner** · Decide whether to ask for a clarification while a fallback remains valuable.
 
-## Reproduce the supplied decision
-
-Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-node handoff.mjs --describe
-node handoff.mjs --example
-~~~
-
-**REVIEW** · At two minutes, the worst loss is $50. Five minutes is the last acceptable wait.
-
-The immediate option, the floor and the response weights all matter. The yes share must strictly exceed the stated fraction. The example uses a standalone policy. A linked offer can have a different threshold.
-
-[Inspect the fictional decision](example-decision.json). Review the question internally. Recheck permission and the deadline at reply.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -43,6 +32,8 @@ Set the question delay and the exclusive deadlines in whole minutes. Unknown res
 [See the changed decision](changed-decision.json) · Expected state `HOLD`.
 
 ## What to take to the meeting
+
+**Deal owner** — Read `worst_loss` with `floor_ok` before considering a weighted answer. `last_wait_minutes` sets the boundary for this policy. Recalculate if an option expires or its terms change.
 
 Confirm the fallback deadline and the cost of silence before choosing whether to wait.
 
@@ -74,6 +65,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Recheck the option cut, remaining time, minimum result and weights. Keep missing response evidence explicit.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+node handoff.mjs --describe
+node handoff.mjs --example
+~~~
+
+**REVIEW** · At two minutes, the worst loss is $50. Five minutes is the last acceptable wait.
+
+The immediate option, the floor and the response weights all matter. The yes share must strictly exceed the stated fraction. The example uses a standalone policy. A linked offer can have a different threshold.
+
+[Inspect the fictional decision](example-decision.json). Review the question internally. Recheck permission and the deadline at reply.
 
 ## Local operating limits
 
