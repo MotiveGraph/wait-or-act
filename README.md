@@ -5,7 +5,7 @@
 
 **Put a limit on how long a deal can wait for an answer.** Compare a decision available now with a question that could unlock better terms. Include the cost of asking, the possibility of silence and the expiry of the fallback.
 
-[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Policy format](examples/early.json) &nbsp; · &nbsp; [Timing rules](src/timing.mjs)
 
@@ -35,6 +35,20 @@ In the fictional offer, a two-minute wait risks $50. A six-minute wait reaches t
 Compare the [two-minute policy](examples/early.json) with the [six-minute policy](examples/late.json). Only the delay changes. An answer at the deadline arrives too late in both cases.
 
 [Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Command code](src/wait-review.mjs)
+
+## How long can we wait for a reply?
+
+Fictional replay with one change to the input.
+
+| Expected delay | 2 minutes | 6 minutes |
+| --- | --- | --- |
+| Worst loss | $50 | $1,150 |
+| Time left after waiting | 3 minutes | 1 minute late |
+| Review | [REVIEW](docs/example-decision.json) | [HOLD](docs/changed-decision.json) |
+
+The last safe wait is five minutes. A six-minute reply arrives after the fallback closes. Take the immediate option to the owner for review.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the terms route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#terms)
 
 ## Use your own data
 
