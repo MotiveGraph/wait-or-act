@@ -1,3 +1,5 @@
+> **Moved to [Deal Desk → Wait or Act](https://github.com/MotiveGraph/deal-desk/tree/main/wait-or-act).** This repository preserves earlier releases and commit history. For current code, download [Deal Desk](https://github.com/MotiveGraph/deal-desk) and open `wait-or-act/` for the original commands. From the new repository root, run `python -I -B -S agent.py combined example` for the joined review. [Migration and input guide](https://github.com/MotiveGraph/deal-desk/blob/main/docs/combined.md).
+
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
   <img src="docs/cover.svg" width="1200" alt="Wait or Act · Find the last safe moment to ask a buyer for clarification.">

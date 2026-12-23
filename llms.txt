@@ -1,3 +1,5 @@
+Current implementation: [Deal Desk / Wait or Act](https://github.com/MotiveGraph/deal-desk/tree/main/wait-or-act). This repository is historical.
+
 # Wait or Act
 
 > Decide whether to ask for a clarification while a fallback remains valuable.
