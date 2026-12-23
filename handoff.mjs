@@ -76,7 +76,23 @@ function save(path,receipt){
   writeFileSync(file,JSON.stringify(receipt,null,2)+'\n',{flag:'wx',mode:0o600})
 }
 
+function brief(out){
+  const lines=[out.state + '  ' + out.owner + (out.mode === 'example' ? '  /  Fictional example' : '')]
+  const f=out.facts
+  if(f && Object.keys(f).length && ['REVIEW','HOLD'].includes(out.state)){
+    const money=n => Number.isSafeInteger(n) ?
+      (n<0?'-':'')+'$'+Math.floor(Math.abs(n)/100).toLocaleString('en-US')+'.'+String(Math.abs(n)%100).padStart(2,'0') : 'unavailable'
+    lines.push('Wait time  ' + f.wait_minutes + ' minutes. Time remaining  ' + f.slack_minutes + ' minutes.')
+    lines.push('Guaranteed value  ' + money(f.guarantee) + '. Largest downside  ' + money(f.worst_loss) + '.')
+    lines.push('Meets the required floor  ' + (f.floor_ok ? 'yes' : 'no'))
+  }
+  lines.push(out.next)
+  return lines.join('\n')
+}
+
 function main(args){
+  const human=args.includes('--brief')
+  if(human)args=args.filter(x=>x!=='--brief')
   if(args[0]==='--describe'&&args.length===1)return say(manifest)
   if(args[0]==='--help'&&args.length===1)return console.log(manifest.commands.join('\n'))
   let target
@@ -140,7 +156,8 @@ function main(args){
     process.exitCode=2
     return
   }
-  say(out)
+  if(human)console.log(brief(out))
+  else say(out)
   process.exitCode=codes[out.state]
 }
 main(process.argv.slice(2))

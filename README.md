@@ -13,6 +13,8 @@
 | **Read** | A worst-case loss, the time left to ask and a weighted comparison when response probabilities are available. |
 | **Deal owner** | Review the downside with the deal owner. Recheck availability and permission when the buyer actually replies. |
 
+Run `node handoff.mjs --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Is a clarification still worth the wait?
 
 In the fictional offer, a two-minute wait risks $50. A six-minute wait reaches the expiry boundary and risks $1,150. The seller can accept $1,100 now. Asking costs $50 and could unlock $1,600. The current option expires at minute 12.
@@ -28,7 +30,7 @@ In the fictional offer, a two-minute wait risks $50. A six-minute wait reaches t
 | Wait 6 min | **$1,150** | Minute 12 closes the fallback. Silence leaves a negative $50 after fees, below the required floor. |
 | Wait 8 min | **$1,150** | At minute 14 both options have expired. Every answer produces the same negative $50 after fees. |
 
-Compare the [two-minute policy](examples/early.json) with the [six-minute policy](examples/late.json). Only the delay changes. Both options use exclusive deadlines and integer USD cents.
+Compare the [two-minute policy](examples/early.json) with the [six-minute policy](examples/late.json). Only the delay changes. An answer at the deadline arrives too late in both cases.
 
 [Saved outcomes](docs/results.json) &nbsp; · &nbsp; [Command code](src/wait-review.mjs)
 
