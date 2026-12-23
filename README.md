@@ -5,6 +5,8 @@
 
 **Put a limit on how long a deal can wait for an answer.** Compare a decision available now with a question that could unlock better terms. Include the cost of asking, the possibility of silence and the expiry of the fallback.
 
+[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Policy format](examples/early.json) &nbsp; · &nbsp; [Timing rules](src/timing.mjs)
 
 | The fallback deadline | What to expect |
